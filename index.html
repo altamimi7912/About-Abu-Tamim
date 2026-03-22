@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000000;
+        }
+        .card {
+            width: 350px;
+            background: linear-gradient(135deg,#4b79a1, #283e51);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .title {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .info {
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        .info span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="proCard">
+        <img src="https://cdn.discordapp.com/attachments/1401306368652349442/1485277416468250764/IMG_0897.jpg?ex=69c147e3&is=69bff663&hm=ad7c7421619179c419a2695af6ebc996696061aa6ded2a951f89377e23074ef3&" alt="Profile" class="profile-img" id="profileImg">
+        <div class="name" id="name">! Abu Tamim</div>
+        <div class="title" id="title">Discord programmer and  HTML, CSS, and Javascript programmer</div>
+        <div class="info" id="contactinfo">
+            <div><span>Discord User :</span> f12_g7</div>
+            <div><span>Discord ID :</span> 1118569184654274636</div>
+            <div><span>Snap User :</span> f12_g7</div>
+        </div>
+    </div>
+        <script>
+        const Profile = document.getElementById('profileImg');
+        const name =document.getElementById('name');
+        const title = document.getElementById('title');
+        const info = document.getElementById('contactinfo');
+
+        Profile.addEventListener('mouseenter',() => {
+            Profile.style.transform = 'scale(1.1)';
+        });
+        Profile.addEventListener('mouseleave', () => {
+            Profile.style.transform = 'scale(1)';
+        });
+
+        let hue =200;
+
+        setInterval(() => {
+    hue += 1;
+    document.querySelector('.card').style.background = `linear-gradient(135deg, hsl(${hue}, 60%, 50%), hsl(${hue + 60}, 40%, 30%))`;
+    }, 100);
+    </script>
+</body>
+</html>
+
